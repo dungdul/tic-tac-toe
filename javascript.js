@@ -266,21 +266,21 @@ function ScreenController() {
     if (!playerOneName) return;
     const playerTwoName = prompt("Player two's name:", "O");
     if (!playerTwoName) return;
+
     updateNameContainer(playerOneName, playerTwoName);
     gameController.resetGame(playerOneName, playerTwoName);
-
-    // If the game board is clicked, the cell will be marked
-    // However, if the game has ended, clicking will do nothing
-    gameBoardDiv.addEventListener("click", e => {
-      if (gameController.getGameState() === "playing") {
-        gameController.playRound(e.target.dataset.row, e.target.dataset.column);
-        updateScreen();
-      }
-    })
-
     updateScreen();
   };
 
+  // If the game board is clicked, the cell will be marked
+  // However, if the game has ended, clicking will do nothing
+  gameBoardDiv.addEventListener("click", e => {
+    if (gameController.getGameState() === "playing") {
+      gameController.playRound(e.target.dataset.row, e.target.dataset.column);
+      updateScreen();
+    }
+  })
+  
   startButton.addEventListener("click", e => {
     startGame();
   });
