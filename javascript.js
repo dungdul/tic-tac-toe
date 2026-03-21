@@ -29,7 +29,7 @@ function GameBoard() {
     board.forEach(row => {
       let line = "";
       row.forEach(cell => {
-        const char = cell ? cell : "-";
+        const char = cell ? cell.mark : "-";
         line = line + char;
       })
       console.log(line);
@@ -64,7 +64,7 @@ function PlayerManager() {
     activePlayer = players[0];
   };
 
-  const setPlayerNames = (playerOneName = "Player One", playerTwoName = "Player Two") => {
+  const setPlayerNames = (playerOneName, playerTwoName) => {
     players[0].name = playerOneName;
     players[1].name = playerTwoName;
   };
@@ -76,3 +76,43 @@ function PlayerManager() {
     setPlayerNames,
   }
 }
+
+function GameController() {
+  const gameBoard = GameBoard();
+  const playerManager = PlayerManager();
+
+  const printNewRound = () => {
+    gameBoard.printBoard();
+    console.log(`${playerManager.getActivePlayer().name}'s turn.`);
+  };
+
+  const playRound = (row, column) => {
+    if (gameBoard.isValidMove(row, column)) {
+      gameBoard.markCell(row, column, playerManager.getActivePlayer());
+    }
+
+    const winner = gameBoard.getWinner();
+    if (winner) {
+      // TODO
+    }
+
+    playerManager.switchActivePlayer();
+    printNewRound();
+  }
+
+  const startGame = (playerOneName = "Player One", playerTwoName = "Player Two") => {
+    playerManager.setPlayerNames(playerOneName, playerTwoName);
+    playerManager.resetActivePlayer();
+    gameBoard.resetBoard();
+  }
+
+  startGame();
+  printNewRound();
+
+  return {
+    playRound,
+    startGame,
+  };
+}
+
+const game = GameController();
