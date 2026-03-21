@@ -202,8 +202,9 @@ function GameController() {
 
 function ScreenController() {
   const gameController = GameController();
-  const messageDiv = document.querySelector(".message");
+  const nameContainer = document.querySelector(".name-container");
   const gameBoardDiv = document.querySelector(".game-board");
+  const messageDiv = document.querySelector(".message");
   const startButton = document.querySelector("#start-button");
 
   const updateScreen = () => {
@@ -242,6 +243,22 @@ function ScreenController() {
     });
   };
 
+  const updateNameContainer = (playerOneName, playerTwoName) => {
+    function createNameDiv(name) {
+      const nameDiv = document.createElement("div");
+      nameDiv.textContent = name;
+      nameDiv.classList.add("name");
+      return nameDiv;
+    }
+
+    nameContainer.textContent = "";
+    nameContainer.append(
+      createNameDiv(playerOneName),
+      createNameDiv("-"),
+      createNameDiv(playerTwoName),
+    );
+  };
+
   const startGame = () => {
     // Prompt for player's names form user
     // If user presses cancel, stop immediately
@@ -249,6 +266,7 @@ function ScreenController() {
     if (!playerOneName) return;
     const playerTwoName = prompt("Player two's name:", "O");
     if (!playerTwoName) return;
+    updateNameContainer(playerOneName, playerTwoName);
     gameController.resetGame(playerOneName, playerTwoName);
 
     // If the game board is clicked, the cell will be marked
