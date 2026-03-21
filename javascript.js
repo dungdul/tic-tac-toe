@@ -223,10 +223,6 @@ function ScreenController() {
   gameBoardDiv.addEventListener("click", (e) => {
     const row = e.target.dataset.row;
     const column = e.target.dataset.column;
-
-    // Make sure the cell is actually clicked, not a gap in between
-    if (!row || !column) return;
-
     gameController.playRound(row, column);
     updateScreen();
   })
