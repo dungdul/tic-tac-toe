@@ -23,12 +23,13 @@ function GameBoard() {
 
   const getWinnerFromArray = (arr) => {
     // Check if every cell in the array has the same player
-    let currentCell = arr[0];
     let hasSamePlayer = true;
+    let currentCell = arr[0];
+    let nextCell;
     for (let i = 0; i < dimension; i++) {
       // Get the next cell if the current cell is not the last cell. Then compare them
-      if (arr.indexOf(currentCell) !== dimension - 1) {
-        let nextCell = arr[i + 1];
+      if (i !== dimension - 1) {
+        nextCell = arr[i + 1];
         if (currentCell !== nextCell) {
           hasSamePlayer = false;
           break;
@@ -41,8 +42,10 @@ function GameBoard() {
         break;
       }
 
-      return hasSamePlayer ? currentCell : null;
+      currentCell = nextCell;
     }
+
+    return hasSamePlayer ? currentCell : null;
   }
 
   const getWinner = () => {
@@ -50,9 +53,7 @@ function GameBoard() {
 
     // Turn columns and diagonals into arrays so that they can be checked by getWinnerFromArray()
     // Put everything into a single array so that we only have to write one loop
-    const transposedBoard = board[0].map((_, index) => {
-      board.map(row => row[index])
-    });
+    const transposedBoard = board[0].map((_, index) => board.map(row => row[index]));
     const diagonalOne = board.map((row, index) => row[index]);
     const diagonalTwo = board.map((row, index) => row[dimension - 1 - index]);
     const arraysToBeChecked = board.concat(
@@ -140,7 +141,9 @@ function GameController() {
 
     const winner = gameBoard.getWinner();
     if (winner) {
-      // TODO
+      gameBoard.printBoard();
+      console.log(`${winner.name} wins!`);
+      return;
     }
 
     playerManager.switchActivePlayer();
