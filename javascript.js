@@ -1,12 +1,11 @@
 function GameBoard() {
-  const row = 3;
-  const column = 3;
+  const dimension = 3;
   const board = [];
   
   const resetBoard = () => {
-    for (let i = 0; i < row; i++) {
+    for (let i = 0; i < dimension; i++) {
       board[i] = [];
-      for (let j = 0; j < column; j++) {
+      for (let j = 0; j < dimension; j++) {
         board[i].push(null);
       }
     }
@@ -22,12 +21,57 @@ function GameBoard() {
     board[row][column] = player;
   };
 
+  const getWinnerFromArray = (arr) => {
+    // Check if every cell in the array has the same player
+    let currentCell = arr[0];
+    let hasSamePlayer = true;
+    for (let i = 0; i < dimension; i++) {
+      // Get the next cell if the current cell is not the last cell. Then compare them
+      if (arr.indexOf(currentCell) !== dimension - 1) {
+        let nextCell = arr[i + 1];
+        if (currentCell !== nextCell) {
+          hasSamePlayer = false;
+          break;
+        }
+      }
+
+      // Skip if an empty cell is found
+      if (currentCell === null) {
+        hasSamePlayer = false;
+        break;
+      }
+
+      return hasSamePlayer ? currentCell : null;
+    }
+  }
+
   const getWinner = () => {
-    // Todo
+    let winner;
+
+    // Turn columns and diagonals into arrays so that they can be checked by getWinnerFromArray()
+    // Put everything into a single array so that we only have to write one loop
+    const transposedBoard = board[0].map((_, index) => {
+      board.map(row => row[index])
+    });
+    const diagonalOne = board.map((row, index) => row[index]);
+    const diagonalTwo = board.map((row, index) => row[dimension - 1 - index]);
+    const arraysToBeChecked = board.concat(
+      transposedBoard,
+      [diagonalOne],
+      [diagonalTwo],
+    );
+
+    // Check winner from each array
+    for (const arr of arraysToBeChecked) {
+      winner = getWinnerFromArray(arr);
+      if (winner) return winner;
+    }
+
+    return null;
   };
 
   const printBoard = () => {
-    // Turn each row into a line of text, then print it.
+    // Turn each row into a line of text, then print it
     // Empty cells will be printed with "-"
     board.forEach(row => {
       let line = "";
