@@ -141,6 +141,14 @@ function PlayerManager() {
 function GameController() {
   const gameBoard = GameBoard();
   const playerManager = PlayerManager();
+  // This will be used by ScreenController to check the state of the game and display message accordingly
+  // The possible values are "playing", "won", and "tied"
+  let gameState;
+  let winner;
+
+  const getGameState = () => gameState;
+
+  const getWinner = () => winner;
 
   const printNewRound = () => {
     gameBoard.printBoard();
@@ -155,14 +163,16 @@ function GameController() {
     
     gameBoard.markCell(row, column, playerManager.getActivePlayer());
 
-    const winner = gameBoard.getWinner();
+    winner = gameBoard.getWinner();
     if (winner) {
+      gameState = "won";
       gameBoard.printBoard();
       console.log(`${winner.name} wins!`);
       return;
     }
 
     if (gameBoard.isTied()) {
+      gameState = "tied";
       gameBoard.printBoard();
       console.log("The game is tied!");
       return;
@@ -172,16 +182,19 @@ function GameController() {
     printNewRound();
   }
 
-  const startGame = (playerOneName = "Player One", playerTwoName = "Player Two") => {
+  const startGame = (playerOneName = "X", playerTwoName = "O") => {
     playerManager.setPlayerNames(playerOneName, playerTwoName);
     playerManager.resetActivePlayer();
     gameBoard.resetBoard();
+    gameState = "playing";
     printNewRound();
   }
 
   startGame();
 
   return {
+    getGameState,
+    getWinner,
     playRound,
     startGame,
     getBoard: gameBoard.getBoard,
@@ -191,13 +204,24 @@ function GameController() {
 
 function ScreenController() {
   const gameController = GameController();
-  const playerTurnDiv = document.querySelector("#player-turn");
+  const messageDiv = document.querySelector("#message");
   const gameBoardDiv = document.querySelector("#game-board");
 
   const updateScreen = () => {
-    // Update player's turn
-    const activePlayer = gameController.getActivePlayer();
-    playerTurnDiv.textContent = `${activePlayer.name} (${activePlayer.mark})'s turn`;
+    // Update display message according to the game's state
+    switch (gameController.getGameState()) {
+      case "playing":
+        messageDiv.textContent = `${gameController.getActivePlayer().name}'s turn`;
+        break;
+      case "won":
+        messageDiv.textContent = `${gameController.getWinner().name} wins!`;
+        break;
+      case "tied":
+        messageDiv.textContent = "The game is tied";
+        break;
+      default:
+        throw new Error("Value of gameState is invalid");
+    }
 
     // Clear the board
     gameBoardDiv.textContent = "";
@@ -221,9 +245,7 @@ function ScreenController() {
 
   // Add event listener to the game board
   gameBoardDiv.addEventListener("click", (e) => {
-    const row = e.target.dataset.row;
-    const column = e.target.dataset.column;
-    gameController.playRound(row, column);
+    gameController.playRound(e.target.dataset.row, e.target.dataset.column);
     updateScreen();
   })
 
