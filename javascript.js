@@ -4,8 +4,11 @@ function GameBoard() {
   const board = [];
   
   const resetBoard = () => {
-    for (let i = 0; i <= row; i++) {
-      board.push([]);
+    for (let i = 0; i < row; i++) {
+      board[i] = [];
+      for (let j = 0; j < column; j++) {
+        board[i].push(null);
+      }
     }
   };
 
