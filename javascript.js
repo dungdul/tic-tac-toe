@@ -46,7 +46,7 @@ function GameBoard() {
     }
 
     return hasSamePlayer ? currentCell : null;
-  }
+  };
 
   const getWinner = () => {
     let winner;
@@ -71,6 +71,17 @@ function GameBoard() {
     return null;
   };
 
+  const isTied = () => {
+    let hasEmptyCell = false;
+    board.forEach(row => {
+      row.forEach(cell => {
+        if (!cell) hasEmptyCell = true;
+      })
+    })
+
+    return hasEmptyCell ? false : true;
+  };
+
   const printBoard = () => {
     // Turn each row into a line of text, then print it
     // Empty cells will be printed with "-"
@@ -90,6 +101,7 @@ function GameBoard() {
     isValidMove,
     markCell,
     getWinner,
+    isTied,
     printBoard,
   }
 }
@@ -143,6 +155,12 @@ function GameController() {
     if (winner) {
       gameBoard.printBoard();
       console.log(`${winner.name} wins!`);
+      return;
+    }
+
+    if (gameBoard.isTied()) {
+      gameBoard.printBoard();
+      console.log("The game is tied!");
       return;
     }
 
