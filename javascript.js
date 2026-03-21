@@ -147,9 +147,12 @@ function GameController() {
   };
 
   const playRound = (row, column) => {
-    if (gameBoard.isValidMove(row, column)) {
-      gameBoard.markCell(row, column, playerManager.getActivePlayer());
+    if (!gameBoard.isValidMove(row, column)) {
+      console.log("The move is invalid");
+      return;
     }
+    
+    gameBoard.markCell(row, column, playerManager.getActivePlayer());
 
     const winner = gameBoard.getWinner();
     if (winner) {
