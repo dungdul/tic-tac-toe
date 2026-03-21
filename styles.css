@@ -4,7 +4,7 @@
   box-sizing: border-box;
 }
 
-#game-board {
+.game-board {
   --size: 200px;
 
   height: var(--size);

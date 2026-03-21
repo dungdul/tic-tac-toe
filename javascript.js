@@ -204,8 +204,8 @@ function GameController() {
 
 function ScreenController() {
   const gameController = GameController();
-  const messageDiv = document.querySelector("#message");
-  const gameBoardDiv = document.querySelector("#game-board");
+  const messageDiv = document.querySelector(".message");
+  const gameBoardDiv = document.querySelector(".game-board");
 
   const updateScreen = () => {
     // Update display message according to the game's state
