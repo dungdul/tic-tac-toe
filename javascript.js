@@ -154,10 +154,10 @@ function GameController() {
     playerManager.setPlayerNames(playerOneName, playerTwoName);
     playerManager.resetActivePlayer();
     gameBoard.resetBoard();
+    printNewRound();
   }
 
   startGame();
-  printNewRound();
 
   return {
     playRound,
