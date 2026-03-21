@@ -45,3 +45,34 @@ function GameBoard() {
     printBoard,
   }
 }
+
+function PlayerManager() {
+  const players = [
+    {mark: "X"},
+    {mark: "O"},
+  ];
+
+  let activePlayer = players[0];
+
+  const getActivePlayer = () => activePlayer;
+
+  const switchActivePlayer = () => {
+    activePlayer = players[0] ? players[1] : players[0];
+  };
+
+  const resetActivePlayer = () => {
+    activePlayer = players[0];
+  };
+
+  const setPlayerNames = (playerOneName = "Player One", playerTwoName = "Player Two") => {
+    players[0].name = playerOneName;
+    players[1].name = playerTwoName;
+  };
+
+  return {
+    getActivePlayer,
+    switchActivePlayer,
+    resetActivePlayer,
+    setPlayerNames,
+  }
+}
