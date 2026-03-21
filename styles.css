@@ -4,11 +4,29 @@
   box-sizing: border-box;
 }
 
+body {
+  font-family: sans-serif;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.name-container {
+  display: flex;
+  justify-content: center;
+  gap: 46px;
+  font-size: 2rem;
+}
+
 .game-board {
-  --size: 200px;
+  --size: 360px;
 
   height: var(--size);
   width: var(--size);
+  margin: 60px auto;
   display: grid;
   grid-template: repeat(3, 1fr) / repeat(3, 1fr);
 }
@@ -22,4 +40,14 @@
   &:hover {
     background-color: rgb(240, 233, 233);
   }
+}
+
+.message {
+  font-size: 2rem;
+}
+
+#start-button {
+  margin: 48px 0;
+  font-size: 1.5rem;
+  padding: 2px 8px;
 }
