@@ -52,10 +52,11 @@ function GameBoard() {
     let winner;
 
     // Turn columns and diagonals into arrays so that they can be checked by getWinnerFromArray()
-    // Put everything into a single array so that we only have to write one loop
     const transposedBoard = board[0].map((_, index) => board.map(row => row[index]));
     const diagonalOne = board.map((row, index) => row[index]);
     const diagonalTwo = board.map((row, index) => row[dimension - 1 - index]);
+
+    // Put everything into a single array so that we only have to write one loop
     const arraysToBeChecked = board.concat(
       transposedBoard,
       [diagonalOne],
@@ -183,7 +184,55 @@ function GameController() {
   return {
     playRound,
     startGame,
+    getBoard: gameBoard.getBoard,
+    getActivePlayer: playerManager.getActivePlayer,
   };
 }
 
-const game = GameController();
+function ScreenController() {
+  const gameController = GameController();
+  const playerTurnDiv = document.querySelector("#player-turn");
+  const gameBoardDiv = document.querySelector("#game-board");
+
+  const updateScreen = () => {
+    // Update player's turn
+    const activePlayer = gameController.getActivePlayer();
+    playerTurnDiv.textContent = `${activePlayer.name} (${activePlayer.mark})'s turn`;
+
+    // Clear the board
+    gameBoardDiv.textContent = "";
+
+    // Render board's cells
+    gameController.getBoard().forEach((row, rowIndex) => {
+      row.forEach((cell, columnIndex) => {
+        const cellButton = document.createElement("button");
+        cellButton.classList.add("cell");
+        cellButton.textContent = cell ? cell.mark : "";
+
+        // Add data attributes to identify row and column
+        // These will passed into playround() when the cell is clicked
+        cellButton.dataset.row = rowIndex;
+        cellButton.dataset.column = columnIndex;
+
+        gameBoardDiv.append(cellButton);
+      })
+    });
+  };
+
+  // Add event listener to the game board
+  gameBoardDiv.addEventListener("click", (e) => {
+    const row = e.target.dataset.row;
+    const column = e.target.dataset.column;
+
+    // Make sure the cell is actually clicked, not a gap in between
+    if (!row || !column) return;
+
+    gameController.playRound(row, column);
+    updateScreen();
+  })
+
+  // Initial render
+  updateScreen();
+}
+
+ScreenController();
