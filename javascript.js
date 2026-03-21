@@ -60,7 +60,7 @@ function PlayerManager() {
   const getActivePlayer = () => activePlayer;
 
   const switchActivePlayer = () => {
-    activePlayer = players[0] ? players[1] : players[0];
+    activePlayer = activePlayer === players[0] ? players[1] : players[0];
   };
 
   const resetActivePlayer = () => {
