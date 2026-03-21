@@ -182,7 +182,7 @@ function GameController() {
     printNewRound();
   }
 
-  const startGame = (playerOneName = "X", playerTwoName = "O") => {
+  const resetGame = (playerOneName, playerTwoName) => {
     playerManager.setPlayerNames(playerOneName, playerTwoName);
     playerManager.resetActivePlayer();
     gameBoard.resetBoard();
@@ -190,13 +190,11 @@ function GameController() {
     printNewRound();
   }
 
-  startGame();
-
   return {
     getGameState,
     getWinner,
     playRound,
-    startGame,
+    resetGame,
     getBoard: gameBoard.getBoard,
     getActivePlayer: playerManager.getActivePlayer,
   };
@@ -206,6 +204,7 @@ function ScreenController() {
   const gameController = GameController();
   const messageDiv = document.querySelector(".message");
   const gameBoardDiv = document.querySelector(".game-board");
+  const startButton = document.querySelector("#start-button");
 
   const updateScreen = () => {
     // Update display message according to the game's state
@@ -243,13 +242,28 @@ function ScreenController() {
     });
   };
 
-  // Add event listener to the game board
-  gameBoardDiv.addEventListener("click", (e) => {
+  const startGame = () => {
+    // Prompt for player's names form user
+    // If user presses cancel, stop immediately
+    const playerOneName = prompt("Player one's name:", "X");
+    if (!playerOneName) return;
+    const playerTwoName = prompt("Player two's name:", "O");
+    if (!playerTwoName) return;
+    gameController.resetGame(playerOneName, playerTwoName);
+  };
+
+  gameBoardDiv.addEventListener("click", e => {
     gameController.playRound(e.target.dataset.row, e.target.dataset.column);
     updateScreen();
   })
 
+  startButton.addEventListener("click", e => {
+    startGame();
+    updateScreen();
+  });
+
   // Initial render
+  startGame();
   updateScreen();
 }
 
